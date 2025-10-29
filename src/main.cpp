@@ -143,10 +143,16 @@ int main(int argc, char** argv) {
         // Show frame
         cv::imshow("Camera Feed", frame);
 
-        // Break loop on 'q' key press
-        if (cv::waitKey(1) == 'q') break;
+        // Break loop on 'q' check if window is open
+        int key = cv::waitKey(1);
+        if (key == 'q' || key == 27) {  // 'q' or Esc
+            break;
+        }
+        if (cv::getWindowProperty("Camera Feed", cv::WND_PROP_AUTOSIZE) == -1) {   // Window was closed through (X)
+            break;
+        }
     }
-
+    
     cap.release();
     cv::destroyAllWindows();
     return 0;
