@@ -21,7 +21,8 @@ venv/
 
 # Project specific
 config.json
-vspkg/
+vcpkg/
+vcpkg_installed/
 CMAKE.txt
 
 # CMake

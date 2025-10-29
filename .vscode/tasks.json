@@ -2,13 +2,21 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "setup_vcpkg",
+            "type": "shell",
+            "command": "chmod +x setup.sh && ./setup.sh",
+            "group": "build",
+            "presentation": { "reveal": "always" }
+        },
+        {
             "label": "build",
             "type": "shell",
-            "command": "mkdir -p build && cd build && cmake .. && make",
+            "command": "cmake --preset linux-release && cmake --build build/linux-release --config Release",
             "group": {
                 "kind": "build",
                 "isDefault": true
-            }
+            },
+            "dependsOn": ["setup_vcpkg"]
         },
         {
             "label": "run_main",
@@ -18,17 +26,10 @@
             "dependsOn": ["build"]
         },
         {
-            "label": "setup_python",
-            "type": "shell",
-            "command": "python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt",
-            "group": "build"
-        },
-        {
             "label": "run_flask",
             "type": "shell",
             "command": "source .venv/bin/activate && python3 web/app.py",
             "group": "test",
-            "dependsOn": "setup_python"
         }
     ]
 }
