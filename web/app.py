@@ -60,7 +60,7 @@ SETTINGS_TEMPLATE = '''
         </div>
         <div class="form-group">
             <label>Text Color (RGB):</label>
-            <input type="color" name="text_color" value="#{{ '%02x%02x%02x' % tuple(config.text_color) }}">
+            <input type="color" name="text_color" value="#{{ '%02x%02x%02x' % (config.text_color[2], config.text_color[1], config.text_color[0]) }}">
         </div>
         <div class="form-group">
             <label>OSD Text:</label>
@@ -75,20 +75,53 @@ SETTINGS_TEMPLATE = '''
 </body>
 </html>
 '''
-
 def read_config():
-    with open('config.json', 'r') as f:
-        return json.load(f)
+    try:
+        with open('config.json', 'r') as f:
+            data = json.load(f)
+        
+        # Convert text_color to RGB and validate
+        color = data.get('text_color', [255, 255, 255])
+        if isinstance(color, list) and len(color) == 3:
+            r, g, b = [max(0, min(255, int(c))) for c in color[:3]]
+        else:
+            r, g, b = 255, 255, 255
+        data['text_color'] = [r, g, b]  # Exactly match RGB
+        
+        # Convert compass_speed
+        data['compass_speed'] = float(data.get('compass_speed', 30))
+        
+        # The rest
+        data['resolution'] = data.get('resolution', '640x480')
+        data['osd_text'] = data.get('osd_text', 'UGV')
+        
+        return data
+    except Exception as e:
+        print(f"Config error: {e}")
+        return {
+            'resolution': '640x480',
+            'text_color': [255, 255, 255],
+            'osd_text': 'UGV',
+            'compass_speed': 30.0
+        }
 
 def write_config(config):
+    # Convert RGB -> (for OpenCV)
+    r, g, b = config['text_color']
+    config_for_save = {
+        'resolution': config['resolution'],
+        'text_color': [b, g, r],  # ← BGR!
+        'osd_text': config['osd_text'],
+        'compass_speed': config['compass_speed']
+    }
     with open('config.json', 'w') as f:
-        json.dump(config, f, indent=4)
+        json.dump(config_for_save, f, indent=4)
 
 def restart_main_program():
     # Kill existing process if running
     subprocess.call(['pkill', '-f', 'main'])
     # Start new process
-    subprocess.Popen(['./main', '--camera', '/dev/video0'])
+    subprocess.Popen(['./build/main', '--camera', '/dev/video0'])
 
 @app.route('/', methods=['GET'])
 def root():
@@ -125,6 +158,10 @@ def settings():
 
     config = read_config()
     return render_template_string(SETTINGS_TEMPLATE, config=config)
+
+@app.errorhandler(500)
+def internal_error(error):
+    return f"<pre>500 Error: {error}\n{request}\n{session}</pre>", 500
 
 if __name__ == '__main__':
     app.run(host='localhost', port=5000)
