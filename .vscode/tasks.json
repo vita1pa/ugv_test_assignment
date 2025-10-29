@@ -13,15 +13,22 @@
         {
             "label": "run_main",
             "type": "shell",
-            "command": "./build/main --camera /dev/video0",
+            "command": "./build/main --camera /dev/video0 -cr",
             "group": "test",
             "dependsOn": ["build"]
         },
         {
             "label": "run_flask",
             "type": "shell",
-            "command": "python web/app.py",
-            "group": "test"
+            "command": "source .venv/bin/activate && python3 web/app.py",
+            "group": "test",
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
         }
     ]
 }
