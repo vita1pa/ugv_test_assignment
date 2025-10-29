@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "mkdir -p build && cd build && cmake .. && make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "run_main",
+            "type": "shell",
+            "command": "./build/main --camera /dev/video0",
+            "group": "test",
+            "dependsOn": ["build"]
+        },
+        {
+            "label": "run_flask",
+            "type": "shell",
+            "command": "python web/app.py",
+            "group": "test"
+        }
+    ]
+}
