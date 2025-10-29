@@ -1,11 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "name": "ugv_test",
+  "name": "ugv-test",
   "version-string": "0.1.0",
   "dependencies": [
     {
       "name": "opencv",
       "version>=": "4.10.0"
     }
-  ]
+  ],
+  "builtin-baseline": "4f448ed1804c5a6f92f99b52be4b58587e26019d"
 }
