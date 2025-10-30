@@ -2,40 +2,40 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "linux-debug",
-      "displayName": "Linux Debug (Ninja)",
+      "name": "conda-release",
+      "displayName": "Conda Release (Ninja)",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/linux-debug",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_DIR}/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_TARGET_TRIPLET": "x64-linux"
-      }
-    },
-    {
-      "name": "linux-release",
-      "displayName": "Linux Release (Ninja)",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/linux-release",
+      "binaryDir": "${sourceDir}/build/conda-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_DIR}/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_TARGET_TRIPLET": "x64-linux"
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "OpenCV_DIR": "$env{CONDA_PREFIX}/share/opencv4"
+      }
+    },
+    {
+      "name": "conda-debug",
+      "displayName": "Conda Debug (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/conda-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "OpenCV_DIR": "$env{CONDA_PREFIX}/share/opencv4"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "linux-debug",
-      "configurePreset": "linux-debug",
-      "configuration": "Debug"
+      "name": "conda-release",
+      "configurePreset": "conda-release",
+      "configuration": "Release"
     },
     {
-      "name": "linux-release",
-      "configurePreset": "linux-release",
-      "configuration": "Release"
+      "name": "conda-debug",
+      "configurePreset": "conda-debug",
+      "configuration": "Debug"
     }
   ]
 }

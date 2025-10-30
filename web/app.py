@@ -119,9 +119,9 @@ def write_config(config):
 
 def restart_main_program():
     # Kill existing process if running
-    subprocess.call(['pkill', '-f', 'main'])
-    # Start new process
-    subprocess.Popen(['./build/main', '--camera', '/dev/video0'])
+    subprocess.call(['pkill', '-f', 'build/.*/main|build/main|conda-release/main'])
+    # Start new process from conda-release build dir
+    subprocess.Popen(['./build/conda-release/main', '--camera', '/dev/video0'])
 
 @app.route('/', methods=['GET'])
 def root():
@@ -164,4 +164,9 @@ def internal_error(error):
     return f"<pre>500 Error: {error}\n{request}\n{session}</pre>", 500
 
 if __name__ == '__main__':
-    app.run(host='localhost', port=5000)
+    host = os.getenv('FLASK_HOST', '127.0.0.1')
+    try:
+        port = int(os.getenv('FLASK_PORT', '5000'))
+    except ValueError:
+        port = 5000
+    app.run(host=host, port=port)
