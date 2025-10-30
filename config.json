@@ -1,0 +1,10 @@
+{
+    "resolution": "640x480",
+    "text_color": [
+        105,
+        162,
+        38
+    ],
+    "osd_text": "ddd",
+    "compass_speed": 60.0
+}
