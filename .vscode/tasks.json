@@ -24,7 +24,6 @@
             "type": "shell",
             "command": "$HOME/miniconda3/bin/conda run -n ugv-cpp ./build/conda-release/main --camera /dev/video0 -cr",
             "group": "test",
-            "dependsOn": ["build"],
             "problemMatcher": []
         },
         {
