@@ -11,17 +11,22 @@
         {
             "label": "build",
             "type": "shell",
-            "command": "cmake --preset linux-release && cmake --build build/linux-release --config Release",
+            "command": "cmake --preset linux-release -G \"Unix Makefiles\" -DCMAKE_TOOLCHAIN_FILE=/home/vitalii-panasko/Documents/vcpkg/scripts/buildsystems/vcpkg.cmake && cmake --build build/linux-release --config Release",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "dependsOn": ["setup_vcpkg"]
+            "dependsOn": ["setup_vcpkg"],
+            "options": {
+                "env": {
+                    "VCPKG_DIR": "${env:VCPKG_DIR}"
+                }
+            }
         },
         {
             "label": "run_main",
             "type": "shell",
-            "command": "./build/main --camera /dev/video0 -cr",
+            "command": "./build/linux-release/main --camera /dev/video0 -cr",
             "group": "test",
             "dependsOn": ["build"]
         },
