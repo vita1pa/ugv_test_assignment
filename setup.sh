@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Enable fast parallel builds by default (can be overridden by env)
+if [ -z "${VCPKG_MAX_CONCURRENCY-}" ]; then
+  export VCPKG_MAX_CONCURRENCY="$(nproc)"
+fi
+if [ -z "${CMAKE_BUILD_PARALLEL_LEVEL-}" ]; then
+  export CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)"
+fi
+
+# Enable vcpkg binary caching (use default local cache)
+export VCPKG_BINARY_SOURCES="clear;default,readwrite"
+
+echo "Parallel builds: VCPKG_MAX_CONCURRENCY=$VCPKG_MAX_CONCURRENCY, CMAKE_BUILD_PARALLEL_LEVEL=$CMAKE_BUILD_PARALLEL_LEVEL"
+
 # setup.sh - bootstrap vcpkg (per-user), install deps, build, and prepare python venv
 
 VCPKG_DIR="${VCPKG_DIR:-$HOME/Documents/vcpkg}"
@@ -33,7 +46,7 @@ fi
 # Prefer manifest mode
 if [ -x "$VCPKG_DIR/vcpkg" ]; then
     echo "Installing vcpkg manifest dependencies (if any)..."
-    "$VCPKG_DIR/vcpkg" install
+    "$VCPKG_DIR/vcpkg" install --triplet x64-linux
 else
     echo "vcpkg not found at $VCPKG_DIR/vcpkg; please check bootstrap output."
 fi
