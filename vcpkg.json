@@ -4,9 +4,11 @@
   "version-string": "0.1.0",
   "dependencies": [
     {
-      "name": "opencv",
-      "version>=": "4.10.0"
+      "name": "opencv4",
+      "version>=": "4.10.0",
+      "default-features": false,
+      "features": ["highgui", "gtk"]
     }
   ],
-  "builtin-baseline": "4f448ed1804c5a6f92f99b52be4b58587e26019d"
+  "builtin-baseline": "69e2539950cb9548878a3fa1d587e73826a1f554"
 }

@@ -11,10 +11,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Try to find OpenCV >= 4.10. If not found, provide a helpful error that points
 # to vcpkg or system package manager instructions.
 
-find_package(OpenCV 4.10 QUIET COMPONENTS core imgproc highgui)
+# Hint OpenCV location to find_package when using vcpkg
+if(DEFINED VCPKG_INSTALLED_DIR)
+    set(OpenCV_ROOT "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/share/opencv4")
+endif()
+
+find_package(OpenCV 4.10 QUIET COMPONENTS highgui)
 if(NOT OpenCV_FOUND)
 	# Try once more without version to detect an older installed version
-	find_package(OpenCV QUIET COMPONENTS core imgproc highgui)
+    find_package(OpenCV QUIET COMPONENTS highgui)
 	if(OpenCV_FOUND)
 		if(OpenCV_VERSION VERSION_LESS "4.10")
 			message(FATAL_ERROR "Found OpenCV ${OpenCV_VERSION} but this project requires OpenCV >= 4.10.\n"
