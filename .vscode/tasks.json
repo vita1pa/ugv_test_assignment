@@ -20,10 +20,27 @@
             "problemMatcher": []
         },
         {
+            "label": "build_system",
+            "type": "shell",
+            "command": "cmake --preset system-release && cmake --build build/system-release --config Release",
+            "group": {
+                "kind": "build"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "run_main",
             "type": "shell",
             "command": "$HOME/miniconda3/bin/conda run -n ugv-cpp ./build/conda-release/main --camera /dev/video0 -cr",
             "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "run_main_system",
+            "type": "shell",
+            "command": "./build/system-release/main --camera /dev/video0 -cr",
+            "group": "test",
+            "dependsOn": ["build_system"],
             "problemMatcher": []
         },
         {
@@ -37,6 +54,6 @@
                 }
             },
             "group": "test",
-        }
+    }
     ]
 }

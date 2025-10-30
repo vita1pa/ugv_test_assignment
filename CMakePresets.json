@@ -24,6 +24,26 @@
         "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
         "OpenCV_DIR": "$env{CONDA_PREFIX}/share/opencv4"
       }
+    },
+    {
+      "name": "system-release",
+      "displayName": "System Release (Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/system-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "system-debug",
+      "displayName": "System Debug (Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/system-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -35,6 +55,16 @@
     {
       "name": "conda-debug",
       "configurePreset": "conda-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "system-release",
+      "configurePreset": "system-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "system-debug",
+      "configurePreset": "system-debug",
       "configuration": "Debug"
     }
   ]

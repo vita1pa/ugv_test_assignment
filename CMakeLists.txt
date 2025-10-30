@@ -4,11 +4,7 @@ project(ugv_test)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Prefer OpenCV from Conda environment if available
-if(DEFINED ENV{CONDA_PREFIX})
-    list(APPEND CMAKE_PREFIX_PATH $ENV{CONDA_PREFIX})
-endif()
-
+# Find OpenCV either from system (apt) or from Conda when presets provide hints.
 find_package(OpenCV REQUIRED COMPONENTS highgui)
 message(STATUS "Using OpenCV: ${OpenCV_VERSION}")
 
