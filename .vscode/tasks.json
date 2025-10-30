@@ -2,34 +2,62 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "setup_vcpkg",
+            "label": "setup_conda",
             "type": "shell",
-            "command": "chmod +x setup.sh && ./setup.sh",
+            "command": "$HOME/miniconda3/bin/conda env update -f environment.yml --prune && $HOME/miniconda3/bin/conda run -n ugv-cpp pip install -r requirements.txt",
             "group": "build",
-            "presentation": { "reveal": "always" }
+            "presentation": {
+                "reveal": "always"
+            },
+            "problemMatcher": []
         },
         {
             "label": "build",
             "type": "shell",
-            "command": "cmake --preset linux-release && cmake --build build/linux-release --config Release",
+            "command": "$HOME/miniconda3/bin/conda run -n ugv-cpp bash -c 'cmake --preset conda-release && cmake --build build/conda-release --config Release'",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "dependsOn": ["setup_vcpkg"]
+            "problemMatcher": []
+        },
+        {
+            "label": "build_system",
+            "type": "shell",
+            "command": "cmake --preset system-release && cmake --build build/system-release --config Release",
+            "group": {
+                "kind": "build"
+            },
+            "problemMatcher": []
         },
         {
             "label": "run_main",
             "type": "shell",
-            "command": "./build/main --camera /dev/video0 -cr",
+            "command": "$HOME/miniconda3/bin/conda run -n ugv-cpp ./build/conda-release/main --camera /dev/video0 -cr",
             "group": "test",
-            "dependsOn": ["build"]
+            "problemMatcher": []
+        },
+        {
+            "label": "run_main_system",
+            "type": "shell",
+            "command": "./build/system-release/main --camera /dev/video0 -cr",
+            "group": "test",
+            "dependsOn": [
+                "build_system"
+            ],
+            "problemMatcher": []
         },
         {
             "label": "run_flask",
             "type": "shell",
-            "command": "source .venv/bin/activate && python3 web/app.py",
-            "group": "test",
+            "command": "bash -lc 'source \"$HOME/miniconda3/etc/profile.d/conda.sh\" && conda activate ugv-cpp && UGV_MAIN_BIN=./build/conda-release/main PYTHONUNBUFFERED=1 exec python -u web/app.py'",
+            "group": "test"
+        },
+        {
+            "label": "run_flask_system",
+            "type": "shell",
+            "command": "bash -lc 'set -e; if [ ! -d .venv ]; then /usr/bin/python3 -m venv .venv && source .venv/bin/activate && pip install --upgrade pip && pip install flask; else source .venv/bin/activate; fi; UGV_MAIN_BIN=./build/system-release/main PYTHONUNBUFFERED=1 exec python -u web/app.py'",
+            "group": "test"
         }
     ]
 }

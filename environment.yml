@@ -1,0 +1,13 @@
+name: ugv-cpp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - cmake
+  - ninja
+  - pkg-config
+  - opencv
+  - pip
+  - pip:
+      # Install any extra Python deps for web/ if needed
+      - flask

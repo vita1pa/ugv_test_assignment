@@ -2,52 +2,70 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "linux-debug",
-      "displayName": "Linux Debug (Ninja)",
+      "name": "conda-release",
+      "displayName": "Conda Release (Ninja)",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/linux-debug",
+      "binaryDir": "${sourceDir}/build/conda-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "OpenCV_DIR": "$env{CONDA_PREFIX}/share/opencv4"
+      }
+    },
+    {
+      "name": "conda-debug",
+      "displayName": "Conda Debug (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/conda-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_TOOLCHAIN_FILE": "${env:HOME}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "OpenCV_DIR": "$env{CONDA_PREFIX}/share/opencv4"
       }
     },
     {
-      "name": "linux-release",
-      "displayName": "Linux Release (Ninja)",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/linux-release",
+      "name": "system-release",
+      "displayName": "System Release (Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/system-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_TOOLCHAIN_FILE": "${env:HOME}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
-      "name": "windows-msvc",
-      "displayName": "Windows MSVC (Ninja)",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/windows-msvc",
+      "name": "system-debug",
+      "displayName": "System Debug (Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/system-debug",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_TOOLCHAIN_FILE": "${env:VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "linux-debug",
-      "configurePreset": "linux-debug",
+      "name": "conda-release",
+      "configurePreset": "conda-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "conda-debug",
+      "configurePreset": "conda-debug",
       "configuration": "Debug"
     },
     {
-      "name": "linux-release",
-      "configurePreset": "linux-release",
+      "name": "system-release",
+      "configurePreset": "system-release",
       "configuration": "Release"
     },
     {
-      "name": "windows-msvc",
-      "configurePreset": "windows-msvc",
-      "configuration": "Release"
+      "name": "system-debug",
+      "configurePreset": "system-debug",
+      "configuration": "Debug"
     }
   ]
 }

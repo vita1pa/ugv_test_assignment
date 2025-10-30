@@ -117,11 +117,39 @@ def write_config(config):
     with open('config.json', 'w') as f:
         json.dump(config_for_save, f, indent=4)
 
+def _detect_main_binary() -> str:
+    # 1) Explicit override via env
+    explicit = os.getenv('UGV_MAIN_BIN')
+    if explicit and os.path.isfile(explicit) and os.access(explicit, os.X_OK):
+        return explicit
+    # 2) Prefer system build if present
+    candidates = [
+        './build/system-release/main',
+        './build/conda-release/main',
+        './build/main'
+    ]
+    for c in candidates:
+        if os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    # Fallback to conda-release path by default
+    return './build/conda-release/main'
+
+
 def restart_main_program():
-    # Kill existing process if running
-    subprocess.call(['pkill', '-f', 'main'])
+    # Kill existing processes if running (try both known paths)
+    try:
+        subprocess.call(['pkill', '-f', './build/system-release/main'])
+    except Exception:
+        pass
+    try:
+        subprocess.call(['pkill', '-f', './build/conda-release/main'])
+    except Exception:
+        pass
+
+    main_bin = _detect_main_binary()
+    camera = os.getenv('CAMERA_DEVICE', '/dev/video0')
     # Start new process
-    subprocess.Popen(['./build/main', '--camera', '/dev/video0'])
+    subprocess.Popen([main_bin, '--camera', camera])
 
 @app.route('/', methods=['GET'])
 def root():
@@ -164,4 +192,9 @@ def internal_error(error):
     return f"<pre>500 Error: {error}\n{request}\n{session}</pre>", 500
 
 if __name__ == '__main__':
-    app.run(host='localhost', port=5000)
+    host = os.getenv('FLASK_HOST', '127.0.0.1')
+    try:
+        port = int(os.getenv('FLASK_PORT', '5000'))
+    except ValueError:
+        port = 5000
+    app.run(host=host, port=port)
