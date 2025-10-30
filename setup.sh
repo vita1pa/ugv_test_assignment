@@ -56,9 +56,10 @@ if command -v python3 >/dev/null 2>&1; then
     python3 -m venv .venv
     # shellcheck source=/dev/null
     source .venv/bin/activate
+    cd ..
     pip install --upgrade pip
     pip install -r requirements.txt
 else
     echo "python3 is not found; please install Python3 and run:"
-    echo "  python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt"
+    echo "  python3 -m venv .venv && source .venv/bin/activate && pip install -r ./requirements.txt"
 fi
